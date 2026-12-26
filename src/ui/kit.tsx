@@ -28,7 +28,7 @@ export const Breakdown = ({ r }: { r: Readiness }) => r.score === null ? <Empty 
 
 export function SourceView({ text, quote, activeRef, onPick }: { text: string; quote?: string; activeRef?: string; onPick?: (t: string) => void }) {
   const secs = useMemo(() => parseSections(text), [text]); const hit = useRef<HTMLDivElement>(null); const box = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (hit.current && box.current) box.current.scrollTop = Math.max(0, hit.current.offsetTop - box.current.offsetTop - 70); }, [quote, activeRef, text]);
+  useEffect(() => { if (hit.current && box.current) box.current.scrollTop = Math.max(0, hit.current.offsetTop - 60); }, [quote, activeRef, text]);
   let page = 0; return <div className="source" ref={box} tabIndex={0} aria-label="Numbered source">{secs.map((s, i) => { const on = quote ? norm(s.text).includes(norm(quote)) && (!activeRef || activeRef === s.ref) : activeRef === s.ref; const np = s.page !== page; page = s.page; const at = quote ? s.text.indexOf(quote) : -1; return <div key={i}>{np && <div className="page">Page {s.page}</div>}<div className={`clause ${on ? 'on' : ''}`} ref={on ? hit : undefined}><span className="ref">{s.ref}</span><p>{on ? at >= 0 && quote ? <>{s.text.slice(0, at)}<mark>{quote}</mark>{s.text.slice(at + quote.length)}</> : <mark>{s.text}</mark> : s.text}</p>{onPick && <button className="link" onClick={() => onPick(s.text)}>Use</button>}</div></div>; })}{!secs.length && <Empty title="No source text yet" />}</div>;
 }
 export const EvBadge = ({ e, need }: { e: Evidence; need?: string | null }) => <Badge>{evidenceValidity(e, Date.now(), need)}</Badge>;

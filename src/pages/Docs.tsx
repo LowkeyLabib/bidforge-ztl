@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Badge, Btn, Card, Public, Table } from '../ui/kit';
 import { AuditTable, PermTable } from './Work3';
 import { CHECKS, CLAIMS, LINKS } from '../content/registry';
-import { exportState, toast, useStore } from '../lib/store';
+import { exportState, startSession, toast, useStore } from '../lib/store';
 import { download } from '../lib/exports';
 import { readiness } from '../lib/logic';
 
@@ -13,7 +13,7 @@ type Health = { configured: boolean; revision: string; provider: string } | null
 function useHealth() { const [h, set] = useState<Health | 'err' | 'load'>('load'); useEffect(() => { fetch('/api/ai').then(r => r.json()).then(set).catch(() => set('err')); }, []); return h; }
 const ok = (h: ReturnType<typeof useHealth>): h is NonNullable<Health> => !!h && typeof h === 'object';
 
-export const Features = () => <Page title="Feature claims" lead="Twelve numbered claims. Each opens the exact workflow, needs no login and can be checked in under a minute."><div className="claims">{CLAIMS.map(c => <section key={c.id} id={`claim-${c.id}`}><header><span className="claimno tn">{c.id}</span><h2>{c.title}</h2><Badge tone="info">{c.mode}</Badge></header><p>{c.capability}</p><div className="claimgrid"><div><h3>Steps</h3><ol>{c.steps.map(s => <li key={s}>{s}</li>)}</ol></div><div><h3>Expected result</h3><p>{c.expect}</p></div><div><h3>Sample and role</h3><p>{c.sample}</p><h3>Limits</h3><p>{c.limits}</p></div></div><Link className="btn primary" to={c.to}>{c.cta}</Link></section>)}</div><p className="hint">All records are synthetic and saved in your browser. Use the reset button in the workspace top bar to restore the starting state.</p></Page>;
+export const Features = () => <Page title="Feature claims" lead="Twelve numbered claims. Each opens the exact workflow, needs no login and can be checked in under a minute."><div className="claims">{CLAIMS.map(c => <section key={c.id} id={`claim-${c.id}`}><header><span className="claimno tn">{c.id}</span><h2>{c.title}</h2><Badge tone="info">{c.mode}</Badge></header><p>{c.capability}</p><div className="claimgrid"><div><h3>Steps</h3><ol>{c.steps.map(s => <li key={s}>{s}</li>)}</ol></div><div><h3>Expected result</h3><p>{c.expect}</p></div><div><h3>Sample and role</h3><p>{c.sample}</p><h3>Limits</h3><p>{c.limits}</p></div></div><Link className="btn primary" to={c.to} onClick={() => startSession('demo-user', c.id === '08' ? 'm-daniel' : 'm-nadia')}>{c.cta}</Link></section>)}</div><p className="hint">Each button opens the demo workspace in the role named above. All records are synthetic and saved in your browser. Use the reset button in the workspace top bar to restore the starting state.</p></Page>;
 
 const Box = ({ x, y, w, h, t, s, c = '' }: { x: number; y: number; w: number; h: number; t: string; s?: string[]; c?: string }) => <g className={`dbox ${c}`}><rect x={x} y={y} width={w} height={h} rx="8" /><text x={x + 14} y={y + 25} className="dt">{t}</text>{s?.map((l, i) => <text key={l} x={x + 14} y={y + 46 + i * 18}>{l}</text>)}</g>;
 const Arrow = ({ d, l, x, y }: { d: string; l?: string; x?: number; y?: number }) => <g><path d={d} className="dline" markerEnd="url(#ah)" />{l && <text x={x} y={y} className="dl">{l}</text>}</g>;

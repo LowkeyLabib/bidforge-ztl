@@ -243,7 +243,7 @@ export function extractDeterministic(text: string, tz = 'Asia/Dhaka'): Extractio
     if (!hard && !soft) continue;
     if (/submit|portal|deadline/i.test(t)) instructions.push(t);
     const quote = t.length > 420 ? (t.match(/[^.।]*(?:must|shall|required|should|অবশ্যই)[^.।]*[.।]?/i)?.[0] ?? t).trim() : t;
-    requirements.push({ quote, sectionRef: s.ref, page: s.page, category: categorize(t), mandatory: hard, priority: hard ? 'High' : 'Medium', summary: quote.replace(/^(applicants?|proposals?|bidders?|suppliers?|the)\s+/i, '').replace(/^(must|shall|should)\s+/i, '').split(/(?<=[a-z)])\.\s|,\s(?:and|evidenced)/)[0].replace(/^(.{40,110})\s.*$/s, '$1').replace(/,?\s(signed by a licensed|for the|and|of|a|the|with|by)$/, '').replace(/^./, c => c.toUpperCase()).replace(/\.$/, ''), uncertainty: '', grounded: true });
+    requirements.push({ quote, sectionRef: s.ref, page: s.page, category: categorize(t), mandatory: hard, priority: hard ? 'High' : 'Medium', summary: quote.replace(/^(applicants?|proposals?|bidders?|suppliers?|the)\s+/i, '').replace(/^(must|shall|should)\s+/i, '').split(/(?<=[a-z)])\.\s|,\s(?:and|evidenced)/)[0].replace(/^(.{40,120})\s.{0,}$/s, (all, head: string) => all.length <= 125 ? all : head.split(/,\s(?=[^,]*$)/)[0]).replace(/^./, c => c.toUpperCase()).replace(/\.$/, ''), uncertainty: '', grounded: true });
   }
   const m = metadata(text, tz); const e = { ...m, requirements, criteria, attachments, instructions, risks, clarifications: [] as string[] }; e.clarifications = clarify(e); return e;
 }

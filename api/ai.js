@@ -1,5 +1,5 @@
 // BidForge AI endpoint: three fixed tasks only. It is not a general-purpose proxy.
-const MODELS = ['gemini-3.8-flash', 'gemini-flash-latest'];
+const MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash'];
 const LIMIT = { body: 120_000, source: 30_000, perMinute: 10, perDayInstance: 400 };
 const TASKS = ['extract', 'draft', 'audit'];
 const CATS = ['Eligibility', 'Technical', 'Financial', 'Team', 'Data protection', 'Monitoring', 'Submission'];
@@ -84,8 +84,8 @@ export function validateOutput(v, o) {
 }
 
 async function call(model, p, key, signal) {
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal, headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ systemInstruction: { parts: [{ text: p.system }] }, contents: [{ role: 'user', parts: [{ text: `DATA\n${JSON.stringify(p.data)}` }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: p.schema, maxOutputTokens: 12000 } }) });
-  if (!r.ok) throw Object.assign(new Error('upstream'), { status: r.status });
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal, headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ systemInstruction: { parts: [{ text: p.system }] }, contents: [{ role: 'user', parts: [{ text: `DATA\n${JSON.stringify(p.data)}` }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: p.schema, maxOutputTokens: 12000, thinkingConfig: { thinkingLevel: 'LOW' } } }) });
+  if (!r.ok) { const d = await r.json?.().catch(() => null); throw Object.assign(new Error('upstream'), { status: r.status, detail: str(d?.error?.message, 200) }); }
   const j = await r.json(); const t = (j.candidates?.[0]?.content?.parts ?? []).filter(x => !x.thought).map(x => x.text ?? '').join('');
   return { json: JSON.parse(t), model: j.modelVersion ?? model };
 }
@@ -106,9 +106,9 @@ export default async function handler(req, res) {
   for (const model of MODELS) { // one initial attempt plus one safe retry
     const left = 52_000 - (Date.now() - t0); if (left < 6000) break;
     try {
-      calls++; const r = await call(model, prompt, key, AbortSignal.timeout(Math.min(left, 34_000))); const result = validateOutput(input.value, r.json);
+      calls++; const r = await call(model, prompt, key, AbortSignal.timeout(Math.min(left, 26_000))); const result = validateOutput(input.value, r.json);
       if (result) return res.status(200).json({ mode: 'live', model: r.model, durationMs: Date.now() - t0, modelCalls: calls, result }); last = 'invalid_output';
-    } catch (e) { last = e?.status ? REASON(e.status) : e?.name === 'TimeoutError' ? 'timeout' : e instanceof SyntaxError ? 'invalid_output' : 'provider_error'; if (last === 'key_rejected') break; }
+    } catch (e) { last = e?.status ? REASON(e.status) : e?.name === 'TimeoutError' ? 'timeout' : e instanceof SyntaxError ? 'invalid_output' : 'provider_error'; console.warn('ai_attempt', model, last, e?.status ?? '', String(e?.detail ?? '').replaceAll(key, '[key]')); if (last === 'key_rejected') break; }
   }
   console.warn('ai_failed', input.value.task, last);
   return res.status(502).json({ error: last, modelCalls: calls });

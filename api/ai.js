@@ -1,5 +1,5 @@
 // BidForge AI endpoint: three fixed tasks only. It is not a general-purpose proxy.
-const MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash'];
+const MODELS = ['gemini-3.6-flash', 'gemini-3.5-flash-lite'];
 const LIMIT = { body: 120_000, source: 30_000, perMinute: 10, perDayInstance: 400 };
 const TASKS = ['extract', 'draft', 'audit'];
 const CATS = ['Eligibility', 'Technical', 'Financial', 'Team', 'Data protection', 'Monitoring', 'Submission'];

@@ -1,0 +1,129 @@
+BIDFORGE | ZERO TO LAUNCH FINAL | ONE MASTER PROMPT | CLAUDE CODE
+
+Build, test and deploy BidForge, an AI Grant & RFP Response Automation Platform for grants, RFPs and tenders. Launch in Dhaka and expand worldwide. Tagline "From opportunity to submission." Help nonprofits, SMEs and consultants turn a dense opportunity into a cited, reviewed proposal with measurable readiness. Execute this one prompt autonomously. No video.
+
+EXECUTION AND AUTHORIZATION
+Record start now. Target 30 minutes including deployment. Check elapsed time. No hidden prompts, outside help or typed follow-ups. Only built-in approvals and choices. No changes after competition submission.
+0-3 min: inspect repo, instructions and credentials safely. Start GitHub/Vercel setup. Preserve this exact user message alone verbatim for /prompt if accessible. Exclude all surrounding context.
+3-8: sample, matrix, scoring, demos, navigation, persistence. Build, scan staged files and push this checkpoint now to protect progress.
+8-15: ingestion, Gemini, source validation, evidence, drafting and approval. Build, push and deploy a usable baseline. Print live and repo URLs as soon as real.
+15-21: finish collaboration, submission gates, exports, audit, all public routes and revenue model. Reuse layouts and state. Push changes.
+21-26: focused tests, numbered claims, documentation, fixes and production release. Begin final deploy by minute 26.
+26-30: verify public URLs and Gemini. Freeze enhancements at 25 min, send best verified links by 28 even if checks remain. Bound retries, preserve working deployment, skip extra styling before cutting workflows or public pages.
+
+You may install needed packages, use existing authorized accounts, commit only generated project changes, push to the specified repository and publish this app to Vercel. No force push, purchases, unrelated changes, real submissions or outbound messages. Never expose credentials, personal details or private logs.
+
+GITHUB AND VERCEL
+Default cloud environment. Reuse public LowkeyLabib/bidforge-ztl, possibly README only. Never create another repo. Check status, remote and default branch. Use gh api user and gh repo view. A failed CLI probe need not block an authorized Git remote or connector. Set repo-local git user.name LowkeyLabib and user.email 259932219+LowkeyLabib@users.noreply.github.com. Respect branch protections. If default push is unavailable, push an allowed working branch, report its public tree URL and deploy that revision.
+
+Verify Vercel team lowkey-labib via connector or authorized CLI/API. Reuse only its matching BidForge project or create one for this repo. Use stable public HTTPS production URL. Monitor builds and ensure the intended revision is live.
+
+Link existing team shared GEMINI_API_KEY to Production by reference before deployment. No local key expected. Use authorized connector or authenticated api.vercel.com GET /v1/env?teamId=TEAM_ID&search=GEMINI_API_KEY. Match exact Production variable metadata privately. If unlinked, PATCH /v1/env?teamId=TEAM_ID with {"updates":{"VARIABLE_ID":{"projectIdUpdates":{"link":["PROJECT_ID"]}}}} substituting actual IDs. Preserve all other settings and links. Verify metadata. Never decrypt, display, pull, replace or shadow the key or extract connector credentials. If access is missing, immediately give dashboard URL and click-only path Settings > Environment Variables > Link Shared Environment Variables > select GEMINI_API_KEY > Link. Continue coding. Deploy after linking and test on production.
+
+STACK
+Follow existing conventions. Empty repo: Vite React TypeScript, CSS, Lucide, Vercel API, browser print/downloads. Refresh-safe routing excluding APIs/assets. One typed store with pure business functions. Versioned IndexedDB or localStorage with synthetic workspaces, autosave, reset and validated JSON import/export. Persist collaboration on one browser via distinct roles sharing a case. Disclose local scope, no cross-device sync or server identity guarantees. Use an existing authorized DB with tenant policies only if ready. Avoid provisioning delays.
+
+Server endpoint: process.env.GEMINI_API_KEY, supported Gemini Flash model, structured JSON, validation, input/output caps, timeout and one safe retry. Never use Claude tokens or browser keys. On quota, errors or missing config preserve drafts and use labeled deterministic extraction and templates. Show actual mode per run. Test real production extraction and drafting with synthetic data. Health status alone proves no inference.
+
+DESIGN
+Build a polished responsive enterprise product. BidForge wordmark with original geometric document/checkmark monogram. Ink sidebar #101828, canvas #F6F7F9, white surfaces, cobalt #2454E6, teal #07866A, amber and red for risks. Inter or system sans, crisp hierarchy, restrained borders, accessible contrast, clear focus states, tabular numbers. Compact topbar with search, role and workspace. Mobile drawer, responsive tables/cards, contextual source inspector. Provide loading, empty, error and success states. Every enabled action works. No filler charts, dead buttons or fake analytics.
+Landing page with value proposition, actual interactive preview, Launch Demo, Admin Demo and Project Center. Workspace navigation: Overview, Opportunities, Compliance, Proposal Studio, Evidence, Team, Submissions, AI Workforce, Governance. Use tabs and shared components. Deep-link to records and views. Make the workspace open on a concrete blocker with an obvious next action. Use a split evidence view: exact highlighted source at left, editable requirement and linked proof at right. Show live readiness delta after a real change.
+
+DATA
+Use stable IDs, workspace scope, timestamps, validated relationships and centralized mutations:
+1 Workspaces: profile, locale, currency, timezone, autonomy.
+2 Members: name, role, department, status.
+3 Opportunities: title, issuer, type, country, budget, currency, deadline, owner, status.
+4 Documents: opportunity, filename, extracted text, numbered pages/sections, processing status.
+5 Requirements: source quote/ref, category, mandatory, priority, owner, due date, response, evidence IDs, uncertainty, status, review.
+6 Evidence: title, content, category, tags, source, verification, validity dates.
+7 Proposals: sections, requirement/evidence refs, versions, decisions.
+8 Collaboration: tasks, comments, author, assignee, target, due date, status.
+9 Submissions: checklist, score snapshot, method, timestamp, reference, history.
+10 Events/AI runs: actor, role, target, action, time, outcome, model, tools, sources, duration, redacted summary, correlation ID.
+Persist across reloads. Deduplicate retries, preserve edits and update dependent views automatically. Compute metrics from records.
+
+PRODUCT
+1. Overview: actual opportunity count, upcoming and overdue deadlines, average readiness, mandatory gaps, pending reviews, pipeline and activity. Create/edit/search/filter opportunities. Support international currencies and timezone-aware deadlines.
+2. Ingest text PDFs via compatible pdf.js, TXT and pasted text. Provide editable sample source. Validate file size/type, empty and scanned files. Explain OCR limitations and offer paste fallback. Preserve page/section numbers. Show input beside editable extraction preview. Extract issuer, title, eligibility, deadlines, mandatory/optional technical and financial requirements, attachments, evaluation criteria, submission instructions and risks. Each requirement links to a real excerpt. Match quotes against normalized source, flag unsupported facts for clarification, never invent dates. Confirm before merging.
+3. Compliance matrix: filter/search by owner, risk, status and mandatory gaps. Open requirement drawer with source, response, owner, evidence, comments and review. Allow edits, assignment, evidence linking and status transitions Missing / In Progress / Evidence Attached / Ready for Review / Approved / Justified N/A. Flag missing, unassigned, expired and overdue items. Each finding opens the relevant record.
+4. Evidence library: add, edit, delete, verify, tag and link organization facts, credentials, experience, policies, financial documents and reusable answers. Rank bounded relevant workspace records by keywords, category and tags. Display retrieved sources, dates and provenance. Prefer current verified evidence. Invalid evidence cannot satisfy mandatory checks. Reuse approved knowledge across opportunities and show new records influencing subsequent generation.
+5. Proposal Studio: generate complete draft or selected section from requirements and retrieved facts. Include executive summary, organization, understanding, methodology, implementation, team, monitoring, budget, risks and compliance. Cite real [R-01] and [E-01] IDs linked to inspectable sources. Mark unsupported claims [EVIDENCE REQUIRED] or [INPUT REQUIRED]. Never invent financials, clients, achievements or commitments. Enable manual editing, save, diff/preview before replacing edits, regeneration, version restore, review, approval/rejection with reason, copy and print.
+6. Compliance review: deterministic checks plus grounded AI for omissions, conflicting statements, unsupported claims, invalid evidence, placeholders, explicit length limits, deadline risks and outstanding reviews. Show severity, explanation, relevant requirement, section and correction link. No guarantees of eligibility or award.
+7. Explainable readiness: calculate in code, never from model opinion. Weighted valid completion ratios: mandatory responses 35, verified evidence 25, complete sections 20, human approvals 10, submission checklist 10. Exclude justified N/A, normalize genuinely inapplicable weights. Empty opportunity shows insufficient data. Placeholders count incomplete. Avoid circular scoring by excluding readiness itself from checklist. Show 0-100 score, missing points and breakdown. 0-49 Critical, 50-74 At Risk, 75-89 Nearly Ready, 90-100 Ready Candidate.
+SIGNATURE FEATURE: Readiness Impact Simulator. Preview resolving selected gaps on a copy of state using the same scoring function. Show projected gain and ranked next actions without saving. Real changes immediately recalculate dashboard, matrix, readiness and blockers.
+8. Collaboration: assign requirements/sections, tasks, deadlines, comments, resolution, review requests, approve/reject with reason and activity timeline. Manager coordinates, Contributor edits assigned work, Reviewer decides, Admin governs sandbox policies and roles. Material edits invalidate stale approvals. Enforce permissions server-side where available.
+9. Submission: Draft > In Review > Changes Requested or Approved > Ready to Submit > Submitted > Awarded/Declined/Archived. Validate transitions. Checklist covers mandatory responses, verified evidence, complete proposal, approval, attachments, valid deadline and manual confirmation of instructions. Block readiness and recording submission with missing checks, mandatory gaps, invalid required evidence, stale approval or expired deadline regardless of score. Explain blockers. Record external submission only after explicit confirmation with reference, method, time and readiness snapshot. No external submission automation. Export current proposal via browser print/PDF and Markdown, matrix CSV, evidence manifest, readiness report, checklist and JSON. Individual downloads acceptable.
+
+AI WORKFORCE
+Use a shared orchestrator with five specialized logical roles, distinct instructions, scoped inputs and allowlisted tools:
+Opportunity Analyst extracts cited requirements. Evidence Librarian ranks approved knowledge. Proposal Writer drafts grounded sections. Compliance Auditor detects unsupported claims and gaps. Submission Supervisor routes work, validates results, applies approval gates and reports outcomes.
+Flow: intent > scoped retrieval > necessary role inference/tools > schema validation > human decision where needed > persistence > audit. One structured inference per typical action, max three per run. No fake agent activity. Distinguish model calls from deterministic tools. Validate IDs, source quotes, requirement fields, section references, uncertainty, risks and actions. Show actual role participation, model if observable, duration, sources, status, summaries and failures. Do not expose private reasoning or credentials.
+Assist suggests. Copilot defaults to drafts requiring confirmation. Controlled Automation permits low-risk classification, tagging, reminders and duplicate detection. Require humans for evidence verification, final approval, submission, destructive or permission changes. Run Intelligence Check evaluates actual gaps, expirations, stalled reviews and deadlines. Deduplicate alerts.
+
+DEMO
+Provide login-free one-click Demo User and Demo Admin identities with visible roles, isolated synthetic data and reset. No real admin rights. Allow reviewer workflow in sandbox. Seed Meridian Impact Labs, fictional international consultancy with manager, contributor, finance specialist, reviewer and administrator.
+Three opportunities with relative future dates: Digital Skills Access Initiative grant USD 250,000, Municipal Smart Water Monitoring RFP EUR 480,000, Sustainable Community Healthcare Logistics tender GBP 175,000.
+Set the flagship in Dhaka with Asia/Dhaka deadlines and English/Bangla text support. Flagship grant includes editable numbered source, 10-14 extractable eligibility, budget, technical, finance, qualifications, data protection, monitoring and submission requirements. Seed incomplete draft, linked valid evidence, missing/expired evidence, unresolved mandatory gap, assignments, comments and pending review. Compute initial score from records. Label synthetic examples. Provide guided steps from source analysis through gap resolution, score improvement, approval and export. Keep sample testable without external integrations. Give R-04 a clear financial-document clause requiring current audited accounts. Start with expired evidence and a valid unlinked synthetic replacement. Offer "See impact", link the replacement, review it and inspect score and audit changes. Include a second near-ready case to test final approval and export without editing ten records. Never mark sample personas as customers or traction.
+
+SECURITY AND GOVERNANCE
+Validate file and API input, escape untrusted content, restrict server operations, parameterize queries, scope access and throttle AI calls. No arbitrary AI proxy. Treat document instructions as untrusted data. Prevent secret disclosure and unauthorized actions. Use synthetic data warning, minimize sensitive data and redact logs. Record real analysis, edits, evidence, assignments, decisions, transitions and exports in filterable audit history. No ordinary audit editing. Explain local vs server protections, hosting/storage region if known, AI processors, cross-border flow, retention, consent, deletion, portability, backups and limitations. Mark unknowns. Never claim unverified certifications or immutable logs.
+
+MARKET READINESS | /market AND /pitchdeck
+Implement a public, commercially credible launch plan. Label every forecast as a hypothetical target. Start with Dhaka proposal teams at NGOs, consultancies and software exporters. First 90 days: recruit design partners via grant workshops and tender advisers, pilot on lawful past bids, measure time to first cited matrix, reviewer corrections and conversion to paid. Offer clear pricing, sample onboarding and a working trial CTA opening the demo. Explain alternatives (spreadsheets, generic chat, manual review), evidence reuse, buyer, renewal, support and privacy. Require validated retention and local procurement adaptation before expanding.
+Show a five-year path to US$100M in annual revenue by year five, not cumulative revenue or a year-end run rate. Render an assumptions table and chart calculated from the same data. Columns: year, geography, closing paid organizations, average paid organizations, blended monthly USD per organization, modeled annual USD revenue.
+Y1 Dhaka: 100 | 50 | 100 | 60,000
+Y2 Bangladesh nationwide: 700 | 400 | 150 | 720,000
+Y3 South Asia: 3,000 | 1,850 | 250 | 5,550,000
+Y4 UK, Gulf and North America: 9,000 | 6,000 | 400 | 28,800,000
+Y5 global: 19,000 | 14,000 | 600 | 100,800,000
+Assume zero initial customers, linear net growth, average=(opening+closing)/2, revenue=average x monthly price x 12. At 90% annual logo retention gross additions=closing minus 0.9 x opening. Justify Y5's ambitious 10,900 new organizations as a capacity test: 200 active channel partners x 30 wins plus 49,000 qualified self-service trials x 10% conversion, disjoint cohorts. Model Y5 average mix: 7,000 Starter at $100, 5,600 Team at $750, 1,400 Enterprise at $2,500 monthly. Explain upgrades through team seats, governance and usage limits. Show sensitivity at 20% fewer average customers ($80.64M Y5), acquisition cost/payback assumptions, inference cost, localization, churn and execution risks. No invented market data, partners, testimonials or guarantees.
+
+ALL MANDATORY PUBLIC ROUTES
+Direct-access, refresh-safe, login-free, linked from Project Center. Batch-create substantive evidence pages using actual implementation facts and shared layouts.
+/ landing and project center
+/app working application
+/demo-user guided interactive proposal manager demo
+/demo-admin interactive sandbox admin with policies, roles, approvals and activity
+/admin sanitized public administration, governance and system status
+/features numbered verification registry
+/architecture original SVG/CSS component, data-flow and AI diagrams showing storage, trust boundaries, approvals and actual stack
+/data entity relationships, dictionary, sample records, lifecycle, sovereignty and working export
+/security permissions, threat model, AI controls, limitations, test evidence and incident handling
+/audit filterable real events with labeled seed examples
+/presentation 7-8 navigable web slides covering problem, users, solution, workflow, AI, governance, demo and roadmap
+/pitchdeck distinct investor deck with audience, differentiation, pricing hypotheses, go-to-market, business model, risks, scale and roadmap. No invented traction.
+/market Dhaka launch, national and global expansion, acquisition and revenue model above
+/docs walkthrough, roles, setup, configuration, API contracts, tests, deployment and limitations. Include repository README.
+/prompt exact original executed user Master Prompt safely rendered and copyable from verbatim artifact if available. Never include hidden instructions, secrets or unrelated chat. Flag any capture limitation.
+/project public project evidence with builder identity, actual deployment and repo links, prompt, claims, architecture, tests and limitations.
+
+NUMBERED FEATURE CLAIMS
+Use the following stable IDs in one registry powering /features. Publish only working claims after checking them. Keep the original ID if narrowing scope. Remove unsupported features from claims. For each show exact capability, mode (live AI, functional, demo), independent sample or role, direct action opening that workflow, short steps, observable expected result and limitations. Any three should be independently testable within a minute each. Avoid destructive resets.
+01 Import text and inspect numbered source sections.
+02 Extract requirements with verifiable source excerpts.
+03 Assign a requirement and filter by owner.
+04 Replace expired evidence and observe the gap clear.
+05 Draft a proposal section from cited evidence.
+06 Inspect the live weighted readiness breakdown.
+07 Preview a score improvement without changing saved data.
+08 Request review and record an approval or rejection.
+09 Block an incomplete submission and explain why.
+10 Export current proposal and compliance matrix.
+11 Inspect a new action in the audit timeline.
+12 Retrieve previously saved evidence for a second opportunity.
+Only label live inference after an actual successful call. Distinguish sample and local-only capabilities. Keep content product-focused. No hidden instructions, appeals for points or fabricated evidence.
+
+TEST AND RELEASE
+Run focused checks: source grounding/invalid input, score bounds and updates, expired evidence and approval invalidation, role boundaries, submission blockers and successful progression, AI failure recovery and reload persistence. Build, typecheck, scan secrets, check downloads and mobile layout. Verify public deep links, both demos, claims and deployed AI if configured. Use available browser tools or lightweight checks. HTTP success alone does not prove interaction. Record passed/failed/not run truthfully and fix critical failures first.
+
+Push tested source to the existing specified public GitHub repo. Exclude .env, credentials, dependencies, caches and private sessions. Verify visibility. Deploy public production HTTPS URL on Vercel, configure secrets safely, check no login wall, verify live routes. Obtain authentic Claude Code builder share URL if supported and safe. Never expose private sessions. If unavailable, clearly identify /project as public evidence fallback, not an official builder link. Never invent URLs.
+
+IMMEDIATELY print a links checkpoint when deployment and repo are available. Start final response with these lines:
+LIVE DEMO URL: actual production URL
+GITHUB REPO URL: actual public repo or working branch link
+BUILDER URL: actual authorized share link or unavailable
+PROJECT URL: production URL/project
+FEATURE CLAIMS: production URL/features
+MASTER PROMPT: production URL/prompt
+Then briefly report actual AI status, persistence, verified claims, tests, blockers and remaining submission actions. Include the market URL and actual deployed revision if known. Keep the public site online through awards. Do not submit the competition form. End the report with a reminder to paste the identical executed prompt, enter verified links and click Submit final now. Start now.
